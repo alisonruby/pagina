@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detallitos Meli</title>
+
+    <link rel="stylesheet" href="deta.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CAMBIO: Fondo idéntico al de la pantalla de registro */
+        body { 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: url('img/fondo_corazon.jpg') center/cover no-repeat; 
+            position: relative; 
+            overflow-x: hidden; /* Evita desbordamientos horizontales innecesarios */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Estilo para posicionar el logo en la esquina superior izquierda */
+        .logo-esquina {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 100%;
+            max-width: 350px; /* Tamaño compacto entre 300px y 400px */
+            z-index: 10;
+        }
+        
+        /* Ajuste opcional por si estás en pantallas muy pequeñas (celulares) */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 40px;
+            }
+            .logo-esquina {
+                position: relative;
+                margin: 0 auto 20px;
+                top: 0;
+                left: 0;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas-petalos"></canvas>
+
+    <!-- INICIO DEL LOGOTIPO EN CÓDIGO PURO (ESQUINA IZQUIERDA) -->
+    <div class="logo-esquina">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="auto">
+            <defs>
+                <!-- Degradado idéntico de la imagen: Rosa a Morado -->
+                <linearGradient id="gradienteImagen" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#d81b60; stop-opacity:1" />
+                    <stop offset="40%" style="stop-color:#a8166c; stop-opacity:1" />
+                    <stop offset="75%" style="stop-color:#6a1b7a; stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#4a148c; stop-opacity:1" />
+                </linearGradient>
+            </defs>
+
+            <!-- DETALLES Y CORAZONES IZQUIERDA (ZONA ROSA) -->
+            <g fill="#ff4081">
+                <path d="M55 75 C40 50, 10 60, 25 90 C35 105, 55 120, 55 120 C55 120, 75 105, 85 90 C100 60, 70 50, 55 75 Z" transform="rotate(-15, 55, 85)" />
+                <path d="M108 67 C102 57, 90 61, 95 72 C99 78, 108 84, 108 84 C108 84, 117 78, 121 72 C126 61, 114 57, 108 67 Z" transform="rotate(10, 108, 70)" opacity="0.9"/>
+                <path d="M22 135 C17 127, 7 130, 11 139 C14 144, 22 149, 22 149 C22 149, 30 144, 33 139 C37 130, 27 127, 22 135 Z" transform="rotate(-25, 22, 138)" opacity="0.8"/>
+                <circle cx="97" cy="110" r="6" fill="#bf1c6a" />
+                <circle cx="53" cy="155" r="4" fill="#d81b60" />
+                <circle cx="23" cy="180" r="5" fill="#d81b60" />
+            </g>
+
+            <!-- TEXTO: DETALLITOS -->
+            <text x="75" y="150" font-family="'Georgia', 'Times New Roman', serif" font-size="105px" fill="url(#gradienteImagen)" font-weight="bold">D</text>
+            <path d="M110 135 Q90 155 75 140 Q65 110 95 100" fill="none" stroke="url(#gradienteImagen)" stroke-width="4" stroke-linecap="round"/>
+            <text x="145" y="140" font-family="'Georgia', 'Times New Roman', serif" font-size="76px" fill="url(#gradienteImagen)" letter-spacing="2px">ETALLITOS</text>
+            <path d="M605 138 Q625 155 605 170" fill="none" stroke="#6a1b7a" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- TEXTO: MELI -->
+            <text x="645" y="140" font-family="'Georgia', 'Times New Roman', serif" font-size="82px" fill="#4a148c" letter-spacing="1px">
+                <tspan font-size="95px">M</tspan>ELI
+            </text>
+            <path d="M645 92 Q680 75 725 100" fill="none" stroke="#4a148c" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- DETALLES Y CORAZONES DERECHA (ZONA MORADA) -->
+            <g fill="#4a148c">
+                <path d="M840 85 C833 73, 815 76, 820 87 C824 93, 840 100, 840 100 C840 100, 856 93, 860 87 C865 76, 847 73, 840 85 Z" transform="rotate(15, 840, 85)" fill="#880e4f" />
+                <path d="M885 125 C875 110, 850 115, 860 133 C867 142, 885 152, 885 152 C885 152, 903 142, 910 133 C920 115, 895 110, 885 125 Z" transform="rotate(35, 885, 125)" fill="#6a1b7a" />
+                <path d="M875 178 C868 165, 848 168, 853 180 C858 188, 875 197, 875 197 C875 197, 892 188, 897 180 C902 168, 882 165, 875 178 Z" transform="rotate(15, 875, 178)" fill="#5e35b1" />
+                <circle cx="828" cy="160" r="7" fill="#6a1b7a" />
+                <circle cx="802" cy="182" r="8" fill="#4a148c" />
+            </g>
+
+            <!-- ESLOGAN -->
+            <circle cx="172" cy="190" r="9" fill="#880e4f" />
+            <circle cx="172" cy="190" r="4" fill="#ffffff" />
+            <text x="205" y="200" font-family="'Palatino', 'Georgia', serif" font-size="34px" font-style="italic" font-weight="bold" fill="#31073a">Regalos que hablan desde el corazón</text>
+        </svg>
+    </div>
+    <!-- FIN DEL LOGOTIPO -->
+
+    <div class="contenedor-bienvenida">
+
+        <img src="img/jorge2.png"
+             alt="Jorge2"
+             style="width:100px; position:absolute; top:-50px; left:50%; transform:translateX(-50%); z-index:3;">
+
+        <div class="encabezado-tienda">
+            ✨ Detallitos Meli ✨
+        </div>
+
+        <h1 class="titulo-principal">
+            Bienvenidos a
+            <span class="resaltado">
+                DETALLITOS MELI
+            </span>
+        </h1>
+
+        <p class="eslogan">
+            Regalos que hablan desde el corazón
+        </p>
+
+        <div class="grupo-botones">
+
+            <a href="#"
+               onclick="document.getElementById('modal-bienvenida').style.display='flex'; return false;"
+               class="btn btn-catalogo">
+
+                🛒 REVISA NUESTRO CATÁLOGO
+
+            </a>
+
+            <a href="login.html"
+               class="btn btn-login">
+
+                👤 INICIO DE SESIÓN
+
+            </a>
+
+        </div>
+
+        <small class="pie-tarjeta">
+            Click aquí para ingresar
+        </small>
+
+        <img src="img/jorge.png"
+             alt="Jorge"
+             class="jorge-asomado">
+
+    </div>
+
+    <!-- Modal Catálogo -->
+    <div id="modal-bienvenida"
+         style="display:none;
+                position:fixed;
+                top:0;
+                left:0;
+                width:100%;
+                height:100%;
+                background:rgba(0,0,0,0.4);
+                z-index:9999;
+                justify-content:center;
+                align-items:center;">
+
+        <div style="background:#fce4ec;
+                    padding:40px;
+                    border-radius:30px;
+                    text-align:center;
+                    max-width:400px;
+                    width:90%;
+                    border:3px solid #ba68c8;
+                    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+                    position:relative;">
+
+            <img src="img/jorge3.png"
+                 alt="Jorge"
+                 style="width:120px;
+                        position:absolute;
+                        top:-60px;
+                        left:-20px;">
+
+            <h3 style="color:#4a148c; margin-bottom:15px;">
+                🌸 ¡Bienvenidos al catálogo! 🌸
+            </h3>
+
+            <p style="margin-bottom:25px; color:#6a1b9a;">
+                Es un gusto tenerte aquí.
+                Recuerda que los detalles son
+                100% personalizados.
+                Para más información inicia sesión.
+            </p>
+
+            <div style="display:flex; gap:15px; justify-content:center;">
+
+                <button
+                    onclick="window.location.href='catalogo.html'"
+                    style="padding:12px 25px;
+                           background:#ba68c8;
+                           color:white;
+                           border:none;
+                           border-radius:50px;
+                           cursor:pointer;
+                           font-weight:bold;">
+
+                    🛒 Ver Catálogo
+
+                </button>
+
+                <button
+                    onclick="window.location.href='login.html'"
+                    style="padding:12px 25px;
+                           background:#df7a63;
+                           color:white;
+                           border:none;
+                           border-radius:50px;
+                           cursor:pointer;
+                           font-weight:bold;">
+
+                    👤 Iniciar Sesión
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
